@@ -56,6 +56,29 @@ public final class MultiblockDataReloader {
         return new Result(definitions, recipes);
     }
 
+    public static int pruneUnresolvedRecipes(MinecraftServer server) {
+        RecipeManager recipeManager = server.getRecipeManager();
+        Map<ResourceKey<Recipe<?>>, RecipeHolder<?>> recipes = new LinkedHashMap<>();
+        int removed = 0;
+        for (RecipeHolder<?> holder : recipeManager.recipeMap().values()) {
+            if (holder.value() instanceof MultiblockRecipe multiblockRecipe
+                    && MultiblockDefinitions.get(multiblockRecipe.definition()) == null) {
+                removed++;
+                continue;
+            }
+            recipes.put(holder.id(), holder);
+        }
+        if (removed == 0) {
+            return 0;
+        }
+        RecipeMap updated = RecipeMap.create(recipes.values());
+        setRecipeMap(recipeManager, updated);
+        recipeManager.finalizeRecipeLoading(server.getWorldData().enabledFeatures());
+        InfinityNexusMultiblock.LOGGER.debug(
+                "Removed {} multiblock recipes without a loaded definition", removed);
+        return removed;
+    }
+
     private static Set<ResourceKey<Recipe<?>>> controllerRecipeKeys(Map<Identifier, JsonObject> definitions) {
         Set<ResourceKey<Recipe<?>>> keys = new LinkedHashSet<>();
         definitions.forEach((id, json) -> {

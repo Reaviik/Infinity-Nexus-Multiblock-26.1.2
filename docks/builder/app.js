@@ -981,7 +981,8 @@
     }).length;
     var total = report.checks.length;
     var percent = total > 0 ? Math.round((passed / total) * 100) : 0;
-    var html = "<div class='nav-progress'><div class='nav-progress-head'><span>Progresso</span><strong>" +
+    var html = "<a class='btn btn-ghost nav-back' href='https://infinitywiki.netlify.app/src/multiblock/multiblock'>Voltar</a>" +
+      "<div class='nav-progress'><div class='nav-progress-head'><span>Progresso</span><strong>" +
       passed + "/" + total + "</strong></div><div class='nav-progress-track'><div class='nav-progress-fill' style='width:" +
       percent + "%'></div></div></div>";
     STEPS.forEach(function (step, index) {
@@ -6576,9 +6577,8 @@
       list.appendChild(fragment);
       minecraftSoundOptionsRendered = true;
     }
-    status.textContent = catalog.sounds.length + " sons vanilla" +
-      (catalog.version ? " (" + catalog.version + ")" : "") +
-      ". Escolha na lista ou digite um ID próprio.";
+    status.textContent = catalog.sounds.length +
+      " sons vanilla. Escolha na lista ou digite um ID próprio.";
   }
 
   function updateSoundsCard() {

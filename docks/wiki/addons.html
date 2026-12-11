@@ -5,67 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Guia para criar addons de recursos para o Infinity Nexus Multiblock: registro, storage, JSON, receitas, GUI e JEI.">
   <title>Criando Addons | Infinity Nexus Multiblock</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="wiki.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topbar">
-    <a class="brand" href="../builder/index.html" aria-label="Voltar ao Infinity Nexus Multiblock Builder">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" role="img">
-          <path d="M24 3 44 14v20L24 45 4 34V14Z" fill="#0d1a12" stroke="#6bd64a" stroke-width="2"></path>
-          <path d="M24 3 44 14 24 25 4 14Z" fill="#6bd64a" opacity="0.92"></path>
-          <path d="M4 14 24 25v20L4 34Z" fill="#2d7a24"></path>
-          <path d="M44 14 24 25v20l20-11Z" fill="#4aa937"></path>
-          <path d="M16 20 24 24l8-4" fill="none" stroke="#0d1a12" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-      </span>
-      <span class="brand-copy">
-        <strong>Infinity Nexus</strong>
-        <small>Guia de Addons</small>
-      </span>
-    </a>
+  <header class="site-header">
+    <div class="logo-area">
+      <img class="logo-icon" src="assets/icon.png" alt="Infinity Nexus Mods">
+      <div>
+        <div class="site-title">INFINITY NEXUS MODS</div>
+        <div class="site-subtitle">GUIA DE ADDONS</div>
+      </div>
+    </div>
 
-    <nav class="topbar-actions" aria-label="Links da wiki">
-      <a class="source-link" href="index.html">Wiki principal</a>
-      <a class="btn" href="../builder/index.html">Voltar ao builder</a>
-    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>
+      <i class="fas fa-moon"></i>
+      <span>Escuro</span>
+    </button>
   </header>
 
-  <div class="wiki-shell">
-    <aside class="wiki-sidebar" aria-label="Índice do guia de addons">
-      <div class="sidebar-head">
-        <span class="eyebrow">Documentação</span>
-        <strong>SPI de recursos</strong>
-        <small>Guia para modders</small>
-      </div>
+  <div class="wiki-container">
+    <aside class="sidebar" aria-label="Índice do guia de addons">
+      <h2><i class="fas fa-book-open"></i> DOCUMENTAÇÃO</h2>
+      <ul class="category-list">
+        <li class="category-item"><a href="https://infinitywiki.netlify.app/src/multiblock/multiblock"><i class="fas fa-arrow-left"></i><span>Voltar à Wiki</span></a></li>
+        <li class="category-item"><a href="index.html"><i class="fas fa-book"></i><span>Wiki principal</span></a></li>
+        <li class="category-item"><a href="../builder/index.html"><i class="fas fa-hammer"></i><span>Voltar ao Builder</span></a></li>
+      </ul>
+
+      <h2 class="sidebar-subtitle">CONTEÚDO DO GUIA</h2>
       <nav class="toc" aria-label="Seções do guia">
-        <ul class="toc-list">
-          <li class="toc-item toc-level-2"><a href="#visao-geral">Visão geral</a></li>
-          <li class="toc-item toc-level-2"><a href="#o-que-o-base-faz">O que o base faz</a></li>
-          <li class="toc-item toc-level-2"><a href="#contrato-do-addon">Contrato do addon</a></li>
-          <li class="toc-item toc-level-3"><a href="#resource-type">MultiblockResourceType</a></li>
-          <li class="toc-item toc-level-3"><a href="#storage">MultiblockResourceStorage</a></li>
-          <li class="toc-item toc-level-2"><a href="#registro">Registro do tipo</a></li>
-          <li class="toc-item toc-level-2"><a href="#json">JSON da definição</a></li>
-          <li class="toc-item toc-level-2"><a href="#receitas">Receitas</a></li>
-          <li class="toc-item toc-level-2"><a href="#gui">GUI</a></li>
-          <li class="toc-item toc-level-2"><a href="#jei">JEI</a></li>
-          <li class="toc-item toc-level-2"><a href="#checklist">Checklist</a></li>
-          <li class="toc-item toc-level-2"><a href="#limitacoes">Limitações atuais</a></li>
+        <ul class="category-list toc-list">
+          <li class="category-item toc-item toc-level-2"><a href="#visao-geral"><i class="fas fa-scroll"></i><span>Visão geral</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#o-que-o-base-faz"><i class="fas fa-scroll"></i><span>O que o base faz</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#contrato-do-addon"><i class="fas fa-scroll"></i><span>Contrato do addon</span></a></li>
+          <li class="toc-item toc-level-3"><a href="#resource-type"><i class="fas fa-angle-right"></i><span>MultiblockResourceType</span></a></li>
+          <li class="toc-item toc-level-3"><a href="#storage"><i class="fas fa-angle-right"></i><span>MultiblockResourceStorage</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#registro"><i class="fas fa-scroll"></i><span>Registro do tipo</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#json"><i class="fas fa-scroll"></i><span>JSON da definição</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#receitas"><i class="fas fa-scroll"></i><span>Receitas</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#gui"><i class="fas fa-scroll"></i><span>GUI</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#jei"><i class="fas fa-scroll"></i><span>JEI</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#checklist"><i class="fas fa-scroll"></i><span>Checklist</span></a></li>
+          <li class="category-item toc-item toc-level-2"><a href="#limitacoes"><i class="fas fa-scroll"></i><span>Limitações atuais</span></a></li>
         </ul>
       </nav>
     </aside>
 
-    <main id="conteudo" class="wiki-content">
-      <div class="doc-meta">
-        <span class="doc-tag">Guia de addons</span>
-        <span>Minecraft 26.1.2</span>
-        <span>API <code>api.addon</code></span>
+    <main id="conteudo" class="content-area">
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <span class="mod-tag">Addons</span>
+          <h2 class="mod-title">CRIANDO ADDONS</h2>
+          <p>SPI de recursos do Infinity Nexus Multiblock: registre novos tipos de recurso, storages, receitas, GUI e pontes JEI sem alterar o mod base.</p>
+        </div>
+        <img class="welcome-icon" src="assets/multiblock-logo.png" alt="Infinity Nexus Multiblock">
       </div>
 
-      <article class="markdown">
+      <div class="section-title"><i class="fas fa-puzzle-piece"></i> GUIA DE ADDONS</div>
+      <div class="wiki-card doc-card">
+        <div class="doc-meta">
+          <span class="doc-tag">api.addon</span>
+          <span>SPI de recursos</span>
+        </div>
+
+        <article class="markdown">
         <h1 id="criando-addons">Criando addons</h1>
         <p>O <strong>Infinity Nexus Multiblock</strong> possui um SPI para que addons registrem novos tipos de recurso, como <code>chemical</code>, <code>mana</code>, <code>aura</code> ou <code>essentia</code>, sem que o mod base importe classes do mod dono do recurso.</p>
 
@@ -367,13 +379,13 @@ public MapCodec&lt;? extends MultiblockRecipeOutput&gt; outputCodec() {
         </ul>
 
         <p>Para o exemplo completo de um addon real, consulte o addon de Mekanism incluído no projeto e a wiki principal em <a href="index.html">Wiki do desenvolvedor</a> (seções <a href="index.html#78-recursos-de-addon">7.8 Recursos de addon</a>, <a href="index.html#85-tipos-de-elemento">8.5 Tipos de elemento</a>, <a href="index.html#13-boosters-upgrades">13 Boosters</a> e <a href="index.html#14-motions-partes-móveis">14 Motions</a>).</p>
-      </article>
+        </article>
+      </div>
     </main>
   </div>
 
-  <footer class="page-footer">
-    <span>Infinity Nexus Multiblock</span>
-    <a href="../builder/index.html">Voltar ao builder</a>
+  <footer class="site-footer">
+    <p><span>Infinity Nexus Multiblock</span> - Guia de addons</p>
   </footer>
 </body>
 </html>

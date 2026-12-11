@@ -5,179 +5,188 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Wiki do desenvolvedor do Infinity Nexus Multiblock: definicoes, patterns, slots, capabilities, GUI, controllers, receitas, boosters, motions e limitacoes.">
   <title>Wiki do Desenvolvedor | Infinity Nexus Multiblock</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="wiki.css">
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topbar">
-    <a class="brand" href="../builder/index.html" aria-label="Voltar ao Infinity Nexus Multiblock Builder">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" role="img">
-          <path d="M24 3 44 14v20L24 45 4 34V14Z" fill="#0d1a12" stroke="#6bd64a" stroke-width="2"></path>
-          <path d="M24 3 44 14 24 25 4 14Z" fill="#6bd64a" opacity="0.92"></path>
-          <path d="M4 14 24 25v20L4 34Z" fill="#2d7a24"></path>
-          <path d="M44 14 24 25v20l20-11Z" fill="#4aa937"></path>
-          <path d="M16 20 24 24l8-4" fill="none" stroke="#0d1a12" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-      </span>
-      <span class="brand-copy">
-        <strong>Infinity Nexus</strong>
-        <small>Multiblock Wiki</small>
-      </span>
-    </a>
+  <header class="site-header">
+    <div class="logo-area">
+      <img class="logo-icon" src="assets/icon.png" alt="Infinity Nexus Mods">
+      <div>
+        <div class="site-title">INFINITY NEXUS MODS</div>
+        <div class="site-subtitle">WIKI DO DESENVOLVEDOR</div>
+      </div>
+    </div>
 
-    <nav class="topbar-actions" aria-label="Links da wiki">
-      <a class="source-link" href="addons.html">Guia de addons</a>
-      <a class="source-link" href="README.md">README.md</a>
-      <a class="btn" href="../builder/index.html">Voltar ao builder</a>
-    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>
+      <i class="fas fa-moon"></i>
+      <span>Escuro</span>
+    </button>
   </header>
 
-  <div class="wiki-shell">
-    <aside class="wiki-sidebar" aria-label="Indice da wiki">
-      <div class="sidebar-head">
-        <span class="eyebrow">Documentacao</span>
-        <strong>Guia completo</strong>
-        <small>Atualizado em 28 de nov. de 2026</small>
+  <div class="wiki-container">
+    <aside class="sidebar" aria-label="Índice da wiki">
+      <h2><i class="fas fa-book-open"></i> DOCUMENTAÇÃO</h2>
+      <ul class="category-list">
+        <li class="category-item"><a href="https://infinitywiki.netlify.app/src/multiblock/multiblock"><i class="fas fa-arrow-left"></i><span>Voltar à Wiki</span></a></li>
+        <li class="category-item"><a href="../builder/index.html"><i class="fas fa-hammer"></i><span>Voltar ao Builder</span></a></li>
+        <li class="category-item"><a href="addons.html"><i class="fas fa-puzzle-piece"></i><span>Guia de Addons</span></a></li>
+        <li class="category-item"><a href="README.md"><i class="fas fa-file-lines"></i><span>README.md</span></a></li>
+      </ul>
+
+      <h2 class="sidebar-subtitle">CONTEÚDO</h2>
+      <div class="sidebar-search">
+        <i class="fas fa-search"></i>
+        <input id="tocFilter" type="search" placeholder="Filtrar seções..." autocomplete="off" aria-label="Filtrar seções">
       </div>
-      <label class="toc-filter">
-        <span class="sr-only">Filtrar secoes</span>
-        <input id="tocFilter" type="search" placeholder="Filtrar secoes..." autocomplete="off">
-      </label>
-      <nav class="toc" aria-label="Secoes da wiki">
-        <ul class="toc-list">
-          <li class="toc-item toc-level-2"><a href="#índice">Índice</a></li>
-          <li class="toc-item toc-level-2"><a href="#1-como-uma-máquina-funciona">1. Como uma máquina funciona</a></li>
-          <li class="toc-item toc-level-2"><a href="#2-arquivos-pasta-e-id">2. Arquivos, pasta e ID</a></li>
-          <li class="toc-item toc-level-3"><a href="#21-definição-de-multibloco">2.1 Definição de multibloco</a></li>
-          <li class="toc-item toc-level-3"><a href="#22-receita">2.2 Receita</a></li>
-          <li class="toc-item toc-level-3"><a href="#23-datapack">2.3 Datapack</a></li>
-          <li class="toc-item toc-level-2"><a href="#3-estrutura-completa-do-json">3. Estrutura completa do JSON</a></li>
-          <li class="toc-item toc-level-3"><a href="#31-campos-de-nível-raiz">3.1 Campos de nível raiz</a></li>
-          <li class="toc-item toc-level-3"><a href="#32-campos-de-herança">3.2 Campos de herança</a></li>
-          <li class="toc-item toc-level-3"><a href="#33-exemplo-mínimo">3.3 Exemplo mínimo</a></li>
-          <li class="toc-item toc-level-3"><a href="#34-migrar-do-schema-1">3.4 Migrar do schema 1</a></li>
-          <li class="toc-item toc-level-2"><a href="#4-pattern">4. Pattern</a></li>
-          <li class="toc-item toc-level-3"><a href="#41-regras">4.1 Regras</a></li>
-          <li class="toc-item toc-level-3"><a href="#42-ordem-das-linhas-e-colunas">4.2 Ordem das linhas e colunas</a></li>
-          <li class="toc-item toc-level-3"><a href="#43-rotação">4.3 Rotação</a></li>
-          <li class="toc-item toc-level-3"><a href="#44-exemplo-de-pattern-3x3x3">4.4 Exemplo de pattern 3x3x3</a></li>
-          <li class="toc-item toc-level-3"><a href="#45-tamanho">4.5 Tamanho</a></li>
-          <li class="toc-item toc-level-2"><a href="#5-matchers">5. Matchers</a></li>
-          <li class="toc-item toc-level-3"><a href="#51-string-de-bloco">5.1 String de bloco</a></li>
-          <li class="toc-item toc-level-3"><a href="#52-string-de-tag">5.2 String de tag</a></li>
-          <li class="toc-item toc-level-3"><a href="#53-objeto-de-matcher">5.3 Objeto de matcher</a></li>
-          <li class="toc-item toc-level-3"><a href="#54-como-o-state-funciona">5.4 Como o state funciona</a></li>
-          <li class="toc-item toc-level-3"><a href="#55-o-que-não-existe">5.5 O que não existe</a></li>
-          <li class="toc-item toc-level-2"><a href="#6-slots-de-item">6. Slots de item</a></li>
-          <li class="toc-item toc-level-3"><a href="#61-tamanho-do-inventário">6.1 Tamanho do inventário</a></li>
-          <li class="toc-item toc-level-3"><a href="#62-campos-de-item_slots">6.2 Campos de item_slots[]</a></li>
-          <li class="toc-item toc-level-3"><a href="#63-faces-padrão-por-role">6.3 Faces padrão por role</a></li>
-          <li class="toc-item toc-level-3"><a href="#64-filtro-e-limite">6.4 Filtro e limite</a></li>
-          <li class="toc-item toc-level-3"><a href="#65-faces-e-rotação">6.5 Faces e rotação</a></li>
-          <li class="toc-item toc-level-3"><a href="#66-slots-e-gui">6.6 Slots e GUI</a></li>
-          <li class="toc-item toc-level-3"><a href="#67-exemplo-de-item_slots">6.7 Exemplo de item_slots</a></li>
-          <li class="toc-item toc-level-2"><a href="#7-energia-e-fluidos">7. Energia e fluidos</a></li>
-          <li class="toc-item toc-level-3"><a href="#71-energia">7.1 Energia</a></li>
-          <li class="toc-item toc-level-3"><a href="#72-fluidos">7.2 Fluidos</a></li>
-          <li class="toc-item toc-level-3"><a href="#73-portas-de-capability-capability_ports">7.3 Portas de capability (capability_ports)</a></li>
-          <li class="toc-item toc-level-3"><a href="#74-onde-as-capabilities-aparecem">7.4 Onde as capabilities aparecem</a></li>
-          <li class="toc-item toc-level-3"><a href="#75-energia-em-receitas">7.5 Energia em receitas</a></li>
-          <li class="toc-item toc-level-3"><a href="#76-fluidos-em-receitas">7.6 Fluidos em receitas</a></li>
-          <li class="toc-item toc-level-3"><a href="#77-reload">7.7 Reload</a></li>
-          <li class="toc-item toc-level-3"><a href="#78-recursos-de-addon">7.8 Recursos de addon</a></li>
-          <li class="toc-item toc-level-2"><a href="#8-gui">8. GUI</a></li>
-          <li class="toc-item toc-level-3"><a href="#81-layout-padrão">8.1 Layout padrão</a></li>
-          <li class="toc-item toc-level-3"><a href="#82-layout-customizado">8.2 Layout customizado</a></li>
-          <li class="toc-item toc-level-3"><a href="#83-campos-de-gui">8.3 Campos de gui</a></li>
-          <li class="toc-item toc-level-3"><a href="#84-campos-de-guielements">8.4 Campos de gui.elements[]</a></li>
-          <li class="toc-item toc-level-3"><a href="#85-tipos-de-elemento">8.5 Tipos de elemento</a></li>
-          <li class="toc-item toc-level-3"><a href="#86-detalhes-por-tipo">8.6 Detalhes por tipo</a></li>
-          <li class="toc-item toc-level-3"><a href="#87-exemplo-de-gui-customizada">8.7 Exemplo de GUI customizada</a></li>
-          <li class="toc-item toc-level-3"><a href="#88-exemplo-com-slot-antigo-e-progresso">8.8 Exemplo com slot antigo e progresso</a></li>
-          <li class="toc-item toc-level-2"><a href="#9-controller-único-e-receita">9. Controller único e receita</a></li>
-          <li class="toc-item toc-level-3"><a href="#91-o-controller-compartilhado">9.1 O controller compartilhado</a></li>
-          <li class="toc-item toc-level-3"><a href="#92-texturas-e-modelo-3d-por-definição">9.2 Texturas e modelo 3D por definição</a></li>
-          <li class="toc-item toc-level-3"><a href="#921-shape-do-controller">9.2.1 Shape do controller</a></li>
-          <li class="toc-item toc-level-3"><a href="#93-como-o-vínculo-é-aplicado">9.3 Como o vínculo é aplicado</a></li>
-          <li class="toc-item toc-level-3"><a href="#94-receita-shaped-opcional-do-controller">9.4 Receita shaped opcional do controller</a></li>
-          <li class="toc-item toc-level-3"><a href="#95-api-java">9.5 API Java</a></li>
-          <li class="toc-item toc-level-3"><a href="#96-montagem-incremental-e-jade">9.6 Montagem incremental e Jade</a></li>
-          <li class="toc-item toc-level-2"><a href="#10-receitas">10. Receitas</a></li>
-          <li class="toc-item toc-level-3"><a href="#101-arquivo">10.1 Arquivo</a></li>
-          <li class="toc-item toc-level-3"><a href="#102-campos-da-receita">10.2 Campos da receita</a></li>
-          <li class="toc-item toc-level-3"><a href="#103-inputs">10.3 inputs</a></li>
-          <li class="toc-item toc-level-3"><a href="#104-outputs">10.4 outputs</a></li>
-          <li class="toc-item toc-level-3"><a href="#105-matching-e-validacao">10.5 Matching e validacao</a></li>
-          <li class="toc-item toc-level-3"><a href="#106-execucao-e-chance">10.6 Execucao e chance</a></li>
-          <li class="toc-item toc-level-3"><a href="#107-energia-e-tempo">10.7 Energia e tempo</a></li>
-          <li class="toc-item toc-level-3"><a href="#108-limites">10.8 Limites</a></li>
-          <li class="toc-item toc-level-3"><a href="#109-exemplo-completo">10.9 Exemplo completo</a></li>
-          <li class="toc-item toc-level-3"><a href="#1010-gerar-json-com-o-comando">10.10 Gerar JSON com o comando</a></li>
-          <li class="toc-item toc-level-3"><a href="#1011-sons-sounds">10.11 Sons (sounds)</a></li>
-          <li class="toc-item toc-level-2"><a href="#11-herança-e-templates">11. Herança e templates</a></li>
-          <li class="toc-item toc-level-3"><a href="#111-pai-e-filho">11.1 Pai e filho</a></li>
-          <li class="toc-item toc-level-3"><a href="#112-regras-de-merge">11.2 Regras de merge</a></li>
-          <li class="toc-item toc-level-3"><a href="#113-templates">11.3 Templates</a></li>
-          <li class="toc-item toc-level-2"><a href="#12-priority-tier-e-sobreposição">12. Priority, tier e sobreposição</a></li>
-          <li class="toc-item toc-level-3"><a href="#121-priority">12.1 priority</a></li>
-          <li class="toc-item toc-level-3"><a href="#122-tier">12.2 tier</a></li>
-          <li class="toc-item toc-level-2"><a href="#13-boosters-upgrades">13. Boosters (upgrades)</a></li>
-          <li class="toc-item toc-level-3"><a href="#131-o-que-são">13.1 O que são</a></li>
-          <li class="toc-item toc-level-3"><a href="#132-json">13.2 JSON</a></li>
-          <li class="toc-item toc-level-3"><a href="#133-campos-de-upgrades">13.3 Campos de upgrades</a></li>
-          <li class="toc-item toc-level-3"><a href="#134-campos-de-cada-booster">13.4 Campos de cada booster</a></li>
-          <li class="toc-item toc-level-3"><a href="#135-validação">13.5 Validação</a></li>
-          <li class="toc-item toc-level-3"><a href="#136-modificadores-e-matemática">13.6 Modificadores e matemática</a></li>
-          <li class="toc-item toc-level-3"><a href="#137-booster_button-na-gui">13.7 booster_button na GUI</a></li>
-          <li class="toc-item toc-level-3"><a href="#138-builder">13.8 Builder</a></li>
-          <li class="toc-item toc-level-3"><a href="#139-compatibilidade-e-reload">13.9 Compatibilidade e reload</a></li>
-          <li class="toc-item toc-level-2"><a href="#14-motions-partes-móveis">14. Motions (partes móveis)</a></li>
-          <li class="toc-item toc-level-3"><a href="#141-o-que-são">14.1 O que são</a></li>
-          <li class="toc-item toc-level-3"><a href="#142-json">14.2 JSON</a></li>
-          <li class="toc-item toc-level-3"><a href="#143-campos">14.3 Campos</a></li>
-          <li class="toc-item toc-level-3"><a href="#144-ciclo-de-vida">14.4 Ciclo de vida</a></li>
-          <li class="toc-item toc-level-3"><a href="#145-comportamento-da-entidade">14.5 Comportamento da entidade</a></li>
-          <li class="toc-item toc-level-3"><a href="#146-builder">14.6 Builder</a></li>
-          <li class="toc-item toc-level-3"><a href="#147-limitações">14.7 Limitações</a></li>
-          <li class="toc-item toc-level-2"><a href="#15-exportar-e-importar">15. Exportar e importar</a></li>
-          <li class="toc-item toc-level-3"><a href="#151-exportar">15.1 Exportar</a></li>
-          <li class="toc-item toc-level-3"><a href="#152-o-que-o-json-exportado-contém">15.2 O que o JSON exportado contém</a></li>
-          <li class="toc-item toc-level-3"><a href="#153-normalização">15.3 Normalização</a></li>
-          <li class="toc-item toc-level-3"><a href="#154-transformar-em-definição">15.4 Transformar em definição</a></li>
-          <li class="toc-item toc-level-3"><a href="#155-limitações-da-exportação">15.5 Limitações da exportação</a></li>
-          <li class="toc-item toc-level-2"><a href="#16-reload-e-ciclo-de-vida">16. Reload e ciclo de vida</a></li>
-          <li class="toc-item toc-level-2"><a href="#17-exemplos-completos">17. Exemplos completos</a></li>
-          <li class="toc-item toc-level-3"><a href="#171-como-testar">17.1 Como testar</a></li>
-          <li class="toc-item toc-level-3"><a href="#172-sobrescrever-uma-definição-existente">17.2 Sobrescrever uma definição existente</a></li>
-          <li class="toc-item toc-level-3"><a href="#173-receita-shaped-do-controller">17.3 Receita shaped do controller</a></li>
-          <li class="toc-item toc-level-2"><a href="#18-erros-comuns">18. Erros comuns</a></li>
-          <li class="toc-item toc-level-2"><a href="#19-checklist-final">19. Checklist final</a></li>
-          <li class="toc-item toc-level-2"><a href="#20-limitações-atuais">20. Limitações atuais</a></li>
-          <li class="toc-item toc-level-3"><a href="#201-controller-único">20.1 Controller único</a></li>
-          <li class="toc-item toc-level-3"><a href="#202-máquinas-receitas-e-automação">20.2 Máquinas, receitas e automação</a></li>
-          <li class="toc-item toc-level-3"><a href="#203-assets-jei-e-reload">20.3 Assets, JEI e reload</a></li>
-          <li class="toc-item toc-level-3"><a href="#204-exportação">20.4 Exportação</a></li>
-          <li class="toc-item toc-level-3"><a href="#205-metas-ainda-não-atendidas">20.5 Metas ainda não atendidas</a></li>
+      <nav class="toc" aria-label="Seções da wiki">
+        <ul class="category-list toc-list">
+        <li class="category-item toc-item toc-level-2"><a href="#índice"><i class="fas fa-scroll"></i><span>Índice</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#1-como-uma-máquina-funciona"><i class="fas fa-scroll"></i><span>1. Como uma máquina funciona</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#2-arquivos-pasta-e-id"><i class="fas fa-scroll"></i><span>2. Arquivos, pasta e ID</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#21-definição-de-multibloco"><i class="fas fa-angle-right"></i><span>2.1 Definição de multibloco</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#22-receita"><i class="fas fa-angle-right"></i><span>2.2 Receita</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#23-datapack"><i class="fas fa-angle-right"></i><span>2.3 Datapack</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#3-estrutura-completa-do-json"><i class="fas fa-scroll"></i><span>3. Estrutura completa do JSON</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#31-campos-de-nível-raiz"><i class="fas fa-angle-right"></i><span>3.1 Campos de nível raiz</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#32-campos-de-herança"><i class="fas fa-angle-right"></i><span>3.2 Campos de herança</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#33-exemplo-mínimo"><i class="fas fa-angle-right"></i><span>3.3 Exemplo mínimo</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#34-migrar-do-schema-1"><i class="fas fa-angle-right"></i><span>3.4 Migrar do schema 1</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#4-pattern"><i class="fas fa-scroll"></i><span>4. Pattern</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#41-regras"><i class="fas fa-angle-right"></i><span>4.1 Regras</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#42-ordem-das-linhas-e-colunas"><i class="fas fa-angle-right"></i><span>4.2 Ordem das linhas e colunas</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#43-rotação"><i class="fas fa-angle-right"></i><span>4.3 Rotação</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#44-exemplo-de-pattern-3x3x3"><i class="fas fa-angle-right"></i><span>4.4 Exemplo de pattern 3x3x3</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#45-tamanho"><i class="fas fa-angle-right"></i><span>4.5 Tamanho</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#5-matchers"><i class="fas fa-scroll"></i><span>5. Matchers</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#51-string-de-bloco"><i class="fas fa-angle-right"></i><span>5.1 String de bloco</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#52-string-de-tag"><i class="fas fa-angle-right"></i><span>5.2 String de tag</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#53-objeto-de-matcher"><i class="fas fa-angle-right"></i><span>5.3 Objeto de matcher</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#54-como-o-state-funciona"><i class="fas fa-angle-right"></i><span>5.4 Como o state funciona</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#55-o-que-não-existe"><i class="fas fa-angle-right"></i><span>5.5 O que não existe</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#6-slots-de-item"><i class="fas fa-scroll"></i><span>6. Slots de item</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#61-tamanho-do-inventário"><i class="fas fa-angle-right"></i><span>6.1 Tamanho do inventário</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#62-campos-de-item_slots"><i class="fas fa-angle-right"></i><span>6.2 Campos de item_slots[]</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#63-faces-padrão-por-role"><i class="fas fa-angle-right"></i><span>6.3 Faces padrão por role</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#64-filtro-e-limite"><i class="fas fa-angle-right"></i><span>6.4 Filtro e limite</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#65-faces-e-rotação"><i class="fas fa-angle-right"></i><span>6.5 Faces e rotação</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#66-slots-e-gui"><i class="fas fa-angle-right"></i><span>6.6 Slots e GUI</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#67-exemplo-de-item_slots"><i class="fas fa-angle-right"></i><span>6.7 Exemplo de item_slots</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#7-energia-e-fluidos"><i class="fas fa-scroll"></i><span>7. Energia e fluidos</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#71-energia"><i class="fas fa-angle-right"></i><span>7.1 Energia</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#72-fluidos"><i class="fas fa-angle-right"></i><span>7.2 Fluidos</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#73-portas-de-capability-capability_ports"><i class="fas fa-angle-right"></i><span>7.3 Portas de capability (capability_ports)</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#74-onde-as-capabilities-aparecem"><i class="fas fa-angle-right"></i><span>7.4 Onde as capabilities aparecem</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#75-energia-em-receitas"><i class="fas fa-angle-right"></i><span>7.5 Energia em receitas</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#76-fluidos-em-receitas"><i class="fas fa-angle-right"></i><span>7.6 Fluidos em receitas</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#77-reload"><i class="fas fa-angle-right"></i><span>7.7 Reload</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#78-recursos-de-addon"><i class="fas fa-angle-right"></i><span>7.8 Recursos de addon</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#8-gui"><i class="fas fa-scroll"></i><span>8. GUI</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#81-layout-padrão"><i class="fas fa-angle-right"></i><span>8.1 Layout padrão</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#82-layout-customizado"><i class="fas fa-angle-right"></i><span>8.2 Layout customizado</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#83-campos-de-gui"><i class="fas fa-angle-right"></i><span>8.3 Campos de gui</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#84-campos-de-guielements"><i class="fas fa-angle-right"></i><span>8.4 Campos de gui.elements[]</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#85-tipos-de-elemento"><i class="fas fa-angle-right"></i><span>8.5 Tipos de elemento</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#86-detalhes-por-tipo"><i class="fas fa-angle-right"></i><span>8.6 Detalhes por tipo</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#87-exemplo-de-gui-customizada"><i class="fas fa-angle-right"></i><span>8.7 Exemplo de GUI customizada</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#88-exemplo-com-slot-antigo-e-progresso"><i class="fas fa-angle-right"></i><span>8.8 Exemplo com slot antigo e progresso</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#9-controller-único-e-receita"><i class="fas fa-scroll"></i><span>9. Controller único e receita</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#91-o-controller-compartilhado"><i class="fas fa-angle-right"></i><span>9.1 O controller compartilhado</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#92-texturas-e-modelo-3d-por-definição"><i class="fas fa-angle-right"></i><span>9.2 Texturas e modelo 3D por definição</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#921-shape-do-controller"><i class="fas fa-angle-right"></i><span>9.2.1 Shape do controller</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#93-como-o-vínculo-é-aplicado"><i class="fas fa-angle-right"></i><span>9.3 Como o vínculo é aplicado</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#94-receita-shaped-opcional-do-controller"><i class="fas fa-angle-right"></i><span>9.4 Receita shaped opcional do controller</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#95-api-java"><i class="fas fa-angle-right"></i><span>9.5 API Java</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#96-montagem-incremental-e-jade"><i class="fas fa-angle-right"></i><span>9.6 Montagem incremental e Jade</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#10-receitas"><i class="fas fa-scroll"></i><span>10. Receitas</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#101-arquivo"><i class="fas fa-angle-right"></i><span>10.1 Arquivo</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#102-campos-da-receita"><i class="fas fa-angle-right"></i><span>10.2 Campos da receita</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#103-inputs"><i class="fas fa-angle-right"></i><span>10.3 inputs</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#104-outputs"><i class="fas fa-angle-right"></i><span>10.4 outputs</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#105-matching-e-validacao"><i class="fas fa-angle-right"></i><span>10.5 Matching e validacao</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#106-execucao-e-chance"><i class="fas fa-angle-right"></i><span>10.6 Execucao e chance</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#107-energia-e-tempo"><i class="fas fa-angle-right"></i><span>10.7 Energia e tempo</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#108-limites"><i class="fas fa-angle-right"></i><span>10.8 Limites</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#109-exemplo-completo"><i class="fas fa-angle-right"></i><span>10.9 Exemplo completo</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#1010-gerar-json-com-o-comando"><i class="fas fa-angle-right"></i><span>10.10 Gerar JSON com o comando</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#1011-sons-sounds"><i class="fas fa-angle-right"></i><span>10.11 Sons (sounds)</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#11-herança-e-templates"><i class="fas fa-scroll"></i><span>11. Herança e templates</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#111-pai-e-filho"><i class="fas fa-angle-right"></i><span>11.1 Pai e filho</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#112-regras-de-merge"><i class="fas fa-angle-right"></i><span>11.2 Regras de merge</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#113-templates"><i class="fas fa-angle-right"></i><span>11.3 Templates</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#12-priority-tier-e-sobreposição"><i class="fas fa-scroll"></i><span>12. Priority, tier e sobreposição</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#121-priority"><i class="fas fa-angle-right"></i><span>12.1 priority</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#122-tier"><i class="fas fa-angle-right"></i><span>12.2 tier</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#13-boosters-upgrades"><i class="fas fa-scroll"></i><span>13. Boosters (upgrades)</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#131-o-que-são"><i class="fas fa-angle-right"></i><span>13.1 O que são</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#132-json"><i class="fas fa-angle-right"></i><span>13.2 JSON</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#133-campos-de-upgrades"><i class="fas fa-angle-right"></i><span>13.3 Campos de upgrades</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#134-campos-de-cada-booster"><i class="fas fa-angle-right"></i><span>13.4 Campos de cada booster</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#135-validação"><i class="fas fa-angle-right"></i><span>13.5 Validação</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#136-modificadores-e-matemática"><i class="fas fa-angle-right"></i><span>13.6 Modificadores e matemática</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#137-booster_button-na-gui"><i class="fas fa-angle-right"></i><span>13.7 booster_button na GUI</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#138-builder"><i class="fas fa-angle-right"></i><span>13.8 Builder</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#139-compatibilidade-e-reload"><i class="fas fa-angle-right"></i><span>13.9 Compatibilidade e reload</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#14-motions-partes-móveis"><i class="fas fa-scroll"></i><span>14. Motions (partes móveis)</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#141-o-que-são"><i class="fas fa-angle-right"></i><span>14.1 O que são</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#142-json"><i class="fas fa-angle-right"></i><span>14.2 JSON</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#143-campos"><i class="fas fa-angle-right"></i><span>14.3 Campos</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#144-ciclo-de-vida"><i class="fas fa-angle-right"></i><span>14.4 Ciclo de vida</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#145-comportamento-da-entidade"><i class="fas fa-angle-right"></i><span>14.5 Comportamento da entidade</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#146-botão-de-animação"><i class="fas fa-angle-right"></i><span>14.6 Botão de animação</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#147-builder"><i class="fas fa-angle-right"></i><span>14.7 Builder</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#148-limitações"><i class="fas fa-angle-right"></i><span>14.8 Limitações</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#15-exportar-e-importar"><i class="fas fa-scroll"></i><span>15. Exportar e importar</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#151-exportar"><i class="fas fa-angle-right"></i><span>15.1 Exportar</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#152-o-que-o-json-exportado-contém"><i class="fas fa-angle-right"></i><span>15.2 O que o JSON exportado contém</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#153-normalização"><i class="fas fa-angle-right"></i><span>15.3 Normalização</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#154-transformar-em-definição"><i class="fas fa-angle-right"></i><span>15.4 Transformar em definição</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#155-limitações-da-exportação"><i class="fas fa-angle-right"></i><span>15.5 Limitações da exportação</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#16-reload-e-ciclo-de-vida"><i class="fas fa-scroll"></i><span>16. Reload e ciclo de vida</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#17-exemplos-completos"><i class="fas fa-scroll"></i><span>17. Exemplos completos</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#171-como-testar"><i class="fas fa-angle-right"></i><span>17.1 Como testar</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#172-sobrescrever-uma-definição-existente"><i class="fas fa-angle-right"></i><span>17.2 Sobrescrever uma definição existente</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#173-receita-shaped-do-controller"><i class="fas fa-angle-right"></i><span>17.3 Receita shaped do controller</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#18-erros-comuns"><i class="fas fa-scroll"></i><span>18. Erros comuns</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#19-checklist-final"><i class="fas fa-scroll"></i><span>19. Checklist final</span></a></li>
+        <li class="category-item toc-item toc-level-2"><a href="#20-limitações-atuais"><i class="fas fa-scroll"></i><span>20. Limitações atuais</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#201-controller-único"><i class="fas fa-angle-right"></i><span>20.1 Controller único</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#202-máquinas-receitas-e-automação"><i class="fas fa-angle-right"></i><span>20.2 Máquinas, receitas e automação</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#203-assets-jei-e-reload"><i class="fas fa-angle-right"></i><span>20.3 Assets, JEI e reload</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#204-exportação"><i class="fas fa-angle-right"></i><span>20.4 Exportação</span></a></li>
+        <li class="toc-item toc-level-3"><a href="#205-metas-ainda-não-atendidas"><i class="fas fa-angle-right"></i><span>20.5 Metas ainda não atendidas</span></a></li>
         </ul>
       </nav>
     </aside>
 
-    <main id="conteudo" class="wiki-content">
-      <div class="doc-meta">
-        <span class="doc-tag">Guia do desenvolvedor</span>
-        <span>Minecraft 26.1.2</span>
-        <span>NeoForge 26.1.2.121</span>
-        <span>schema_version 2</span>
+    <main id="conteudo" class="content-area">
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <span class="mod-tag">Desenvolvedor</span>
+          <h2 class="mod-title">INFINITY NEXUS MULTIBLOCK</h2>
+          <p>Guia completo do framework data-driven de máquinas multibloco: JSON, patterns, slots, capabilities, GUI, controllers, receitas, boosters e motions.</p>
+        </div>
+        <img class="welcome-icon" src="assets/multiblock-logo.png" alt="Infinity Nexus Multiblock">
       </div>
-      <article class="markdown">
+
+      <div class="section-title"><i class="fas fa-book"></i> GUIA DO DESENVOLVEDOR</div>
+      <div class="wiki-card doc-card">
+        <div class="doc-meta">
+          <span class="doc-tag">schema_version 2</span>
+          <span>Exemplos em Português</span>
+        </div>
+        <article class="markdown">
 <h1 id="wiki-do-desenvolvedor"><a class="heading-anchor" href="#wiki-do-desenvolvedor" aria-label="Link para Wiki do Desenvolvedor">#</a>Wiki do Desenvolvedor</h1>
 <p>Guia prático para criar máquinas multibloco com o <strong>Infinity Nexus Multiblock</strong>.</p>
 <ul>
-<li>Minecraft: <code>26.1.2</code></li>
-<li>NeoForge: <code>26.1.2.124</code></li>
-<li>Java: <code>25</code></li>
 <li>Idioma dos exemplos: Português</li>
 <li>Schema atual: <code>schema_version: 2</code></li>
 </ul>
@@ -256,7 +265,7 @@ Máquina: inventário, energia, fluidos, GUI, receita, boosters e motions funcio
       recipe/
         ferro.json
 </code></pre>
-<p>Exemplo de <code>pack.mcmeta</code> para 26.1.2:</p>
+<p>Exemplo de <code>pack.mcmeta</code> (ajuste os formatos para a versão do seu Minecraft):</p>
 <pre><code class="language-json">{
   "pack": {
     "description": "Minhas máquinas",
@@ -1321,7 +1330,7 @@ Máquina: inventário, energia, fluidos, GUI, receita, boosters e motions funcio
 <tr><td><code>finish</code></td><td>nao</td><td>identifier</td><td>Tocado uma vez quando a receita completa com sucesso.</td></tr>
 </tbody></table></div>
 <p>O som e tocado no bloco do controller, no canal <code>blocks</code>, com volume e pitch <code>1.0</code>. Nao e preciso registrar o <code>SoundEvent</code> em Java: basta declarar o evento no <code>sounds.json</code> do resource pack do seu mod. Se apenas um dos campos for declarado, o outro tipo simplesmente nao toca.</p>
-<p>No builder, a etapa 10 oferece um seletor com os 1902 sound events vanilla do Minecraft 26.1.2, gerados em <code>docks/builder/data/minecraft_sounds.json</code>, e tambem aceita qualquer identifier custom digitado manualmente. O botao <strong>importar .ogg</strong> preenche o identifier a partir do nome do arquivo (namespace atual + path sanitizado), permite ouvir o audio no navegador e copiar a entrada de <code>sounds.json</code>; o arquivo nao entra no JSON exportado nem e persistido, apenas o identifier (reimporte apos recarregar).</p>
+<p>No builder, a etapa 10 oferece um seletor com os 1902 sound events vanilla, gerados em <code>docks/builder/data/minecraft_sounds.json</code>, e tambem aceita qualquer identifier custom digitado manualmente. O botao <strong>importar .ogg</strong> preenche o identifier a partir do nome do arquivo (namespace atual + path sanitizado), permite ouvir o audio no navegador e copiar a entrada de <code>sounds.json</code>; o arquivo nao entra no JSON exportado nem e persistido, apenas o identifier (reimporte apos recarregar).</p>
 <h2 id="11-herança-e-templates"><a class="heading-anchor" href="#11-herança-e-templates" aria-label="Link para 11. Herança e templates">#</a>11. Herança e templates</h2>
 <h3 id="111-pai-e-filho"><a class="heading-anchor" href="#111-pai-e-filho" aria-label="Link para 11.1 Pai e filho">#</a>11.1 Pai e filho</h3>
 <pre><code class="language-json">{
@@ -1707,7 +1716,15 @@ flat = soma_flat
 <li>Em <code>recipe</code>, a receita manda no ciclo; em <code>storage</code>, o preenchimento dos storages define apenas a velocidade quando <code>fill_speed</code> está ativo.</li>
 <li>O dano usa o <code>damage_source</code> da motion; se o ID não existir no registro, usa <code>player_attack</code> do jogador mais próximo (16 blocos) ou <code>generic</code> sem jogador por perto. Selecionar <code>minecraft:player_attack</code> também atribui ao jogador mais próximo quando houver.</li>
 </ul>
-<h3 id="146-builder"><a class="heading-anchor" href="#146-builder" aria-label="Link para 14.6 Builder">#</a>14.6 Builder</h3>
+<h3 id="146-botão-de-animação"><a class="heading-anchor" href="#146-botão-de-animação" aria-label="Link para 14.6 Botão de animação">#</a>14.6 Botão de animação</h3>
+<p>Quando a definição tem <code>motions</code>, a GUI do controller mostra um botão <code>M</code> <strong>fora do painel</strong>, no canto superior direito (ou esquerdo, se não houver espaço). Ele liga e desliga as partes móveis daquele multibloco para todos os jogadores:</p>
+<ul>
+<li>verde (<code>M</code>) = animações ligadas; vermelho = desligadas;</li>
+<li>ao desligar, as entidades <code>multiblock_motion</code> devolvem os blocos e deixam de ser criadas, reduzindo a carga de servidor e cliente (útil em PCs mais fracos);</li>
+<li>a escolha é persistida no controller e sincronizada para quem abrir a GUI;</li>
+<li>ao ligar de novo, as motions voltam no próximo tick (receita válida ou storage formado).</li>
+</ul>
+<h3 id="147-builder"><a class="heading-anchor" href="#147-builder" aria-label="Link para 14.7 Builder">#</a>14.7 Builder</h3>
 <p>A etapa <strong>Animações</strong> edita as motions por keys do pattern:</p>
 <ul>
 <li>visão simples com seletor <code>Sem animação</code>/<code>Custom</code>;</li>
@@ -1721,7 +1738,7 @@ flat = soma_flat
 <li><code>damage_source</code> usa uma única lista com os damage types vanilla mais comuns e a opção <code>Personalizado...</code> para digitar qualquer ID.</li>
 </ul>
 <p>O preview animado também substitui a antiga prévia estática da coluna lateral nas demais etapas; o renderer estático foi removido. O preview é uma aproximação do renderer Java: usa a mesma interpolação e a mesma ordem de rotação (Z, depois Y, depois X), mas não simula luz, sombras, blockstates especiais ou entidades.</p>
-<h3 id="147-limitações"><a class="heading-anchor" href="#147-limitações" aria-label="Link para 14.7 Limitações">#</a>14.7 Limitações</h3>
+<h3 id="148-limitações"><a class="heading-anchor" href="#148-limitações" aria-label="Link para 14.8 Limitações">#</a>14.8 Limitações</h3>
 <ul>
 <li>Cada símbolo do pattern pertence a no máximo uma motion.</li>
 <li><code>fill_speed</code> só tem efeito em <code>type=storage</code>.</li>
@@ -1982,13 +1999,13 @@ data/infinity_nexus_multiblock/recipe/exemplo_recipe_iron.json
 <li>Nome traduzível para a entidade <code>multiblock_motion</code>.</li>
 </ul>
 
-      </article>
+        </article>
+      </div>
     </main>
   </div>
 
-  <footer class="page-footer">
-    <span>Infinity Nexus Multiblock</span>
-    <a href="../builder/index.html">Voltar ao builder</a>
+  <footer class="site-footer">
+    <p><span>Infinity Nexus Multiblock</span> - Wiki do desenvolvedor</p>
   </footer>
 
   <script>

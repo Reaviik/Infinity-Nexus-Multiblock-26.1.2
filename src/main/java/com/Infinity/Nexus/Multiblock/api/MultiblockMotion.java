@@ -189,7 +189,7 @@ public record MultiblockMotion(
      * Amostra a animacao em {@code elapsedTicks}. O pivot devolvido fica no
      * sistema local do renderer (canto minimo em 0,0,0).
      */
-    public Transform sample(long elapsedTicks, int sizeX, int sizeY, int sizeZ) {
+    public Transform sample(double elapsedTicks, int sizeX, int sizeY, int sizeZ) {
         Vec3 pivot = this.animation.pivot()
                 .orElseGet(() -> new Vec3(sizeX / 2.0D, sizeY / 2.0D, sizeZ / 2.0D));
         List<Keyframe> frames = this.animation.keyframes();
@@ -198,7 +198,7 @@ public record MultiblockMotion(
             return new Transform(Vec3.ZERO, Vec3.ZERO, pivot);
         }
 
-        long elapsed = elapsedTicks;
+        double elapsed = elapsedTicks;
         if (this.animation.loop()) {
             elapsed = ((elapsed % duration) + duration) % duration;
         } else {

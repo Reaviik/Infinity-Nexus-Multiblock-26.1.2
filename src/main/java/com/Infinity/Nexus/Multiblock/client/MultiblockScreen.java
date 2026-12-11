@@ -15,6 +15,7 @@ import com.Infinity.Nexus.Multiblock.menu.MultiblockMenu;
 import com.Infinity.Nexus.Multiblock.menu.MultiblockSlot;
 import com.Infinity.Nexus.Multiblock.network.RequestBoosterHighlightPayload;
 import com.Infinity.Nexus.Multiblock.network.SetFluidSlotTankPayload;
+import com.Infinity.Nexus.Multiblock.network.SetMotionsEnabledPayload;
 import com.Infinity.Nexus.Multiblock.network.SetSlotLockPayload;
 import com.Infinity.Nexus.Multiblock.network.TankInteractPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -60,6 +61,11 @@ public class MultiblockScreen extends AbstractContainerScreen<MultiblockMenu> {
     private static final int FLUID_PIN_CENTER_COLOR = 0xFF0D47A1;
     private static final int GHOST_FADE_COLOR = 0xCC8B8B8B;
     private static final int BAR_INSET = 1;
+    private static final int MOTION_BUTTON_SIZE = 20;
+    private static final int MOTION_BUTTON_MARGIN = 3;
+    private static final int MOTION_ON_COLOR = 0xFF2E7D32;
+    private static final int MOTION_OFF_COLOR = 0xFF8E2A2A;
+    private static final int MOTION_HOVER_COLOR = 0x40FFFFFF;
 
     private final Map<String, FluidTankRenderer> fluidRenderers = new HashMap<>();
     private final Map<GuiElement, Integer> entityPages = new HashMap<>();
@@ -105,6 +111,12 @@ public class MultiblockScreen extends AbstractContainerScreen<MultiblockMenu> {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (event.button() == 0) {
+            if (this.motionButtonAt(event.x(), event.y())) {
+                ClientPacketDistributor.sendToServer(new SetMotionsEnabledPayload(
+                        this.menu.blockEntity().getBlockPos(),
+                        !this.menu.blockEntity().motionsEnabled()));
+                return true;
+            }
             if (this.boosterButtonAt(event.x(), event.y()) != null) {
                 ClientPacketDistributor.sendToServer(new RequestBoosterHighlightPayload(
                         this.menu.blockEntity().getBlockPos()));
@@ -296,6 +308,50 @@ public class MultiblockScreen extends AbstractContainerScreen<MultiblockMenu> {
         return definition != null && !definition.upgrades().isEmpty();
     }
 
+    private boolean hasMotions() {
+        MultiblockDefinition definition = this.menu.blockEntity().definition();
+        return definition != null && !definition.motions().isEmpty();
+    }
+
+    private int motionButtonX() {
+        int right = this.leftPos + this.menu.layout().width() + MOTION_BUTTON_MARGIN;
+        if (right + MOTION_BUTTON_SIZE <= this.width - MOTION_BUTTON_MARGIN) {
+            return right;
+        }
+        int left = this.leftPos - MOTION_BUTTON_SIZE - MOTION_BUTTON_MARGIN;
+        return Math.max(MOTION_BUTTON_MARGIN, left);
+    }
+
+    private int motionButtonY() {
+        return this.topPos + MOTION_BUTTON_MARGIN;
+    }
+
+    private boolean motionButtonAt(double mouseX, double mouseY) {
+        return this.hasMotions()
+                && isMouseOver((int) mouseX, (int) mouseY, motionButtonX(), motionButtonY(),
+                        MOTION_BUTTON_SIZE, MOTION_BUTTON_SIZE);
+    }
+
+    private void drawMotionToggle(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        if (!this.hasMotions()) {
+            return;
+        }
+        int x = motionButtonX();
+        int y = motionButtonY();
+        boolean enabled = this.menu.blockEntity().motionsEnabled();
+        MultiblockGuiRender.drawFrame(graphics, x, y, MOTION_BUTTON_SIZE, MOTION_BUTTON_SIZE);
+        graphics.fill(x + 2, y + 2, x + MOTION_BUTTON_SIZE - 2, y + MOTION_BUTTON_SIZE - 2,
+                enabled ? MOTION_ON_COLOR : MOTION_OFF_COLOR);
+        if (isMouseOver(mouseX, mouseY, x, y, MOTION_BUTTON_SIZE, MOTION_BUTTON_SIZE)) {
+            graphics.fill(x + 1, y + 1, x + MOTION_BUTTON_SIZE - 1, y + MOTION_BUTTON_SIZE - 1,
+                    MOTION_HOVER_COLOR);
+        }
+        String label = "M";
+        int textX = x + (MOTION_BUTTON_SIZE - this.font.width(label)) / 2;
+        int textY = y + (MOTION_BUTTON_SIZE - 8) / 2;
+        graphics.text(this.font, Component.literal(label), textX, textY, 0xFFFFFFFF, true);
+    }
+
     private boolean isMouseOverPin(Slot slot, double mouseX, double mouseY) {
         int x = this.leftPos + slot.x + PIN_OFFSET_X;
         int y = this.topPos + slot.y + PIN_OFFSET_Y;
@@ -346,6 +402,7 @@ public class MultiblockScreen extends AbstractContainerScreen<MultiblockMenu> {
         drawBoosterButtons(graphics, x, y, layout, mouseX, mouseY);
         drawResourceLists(graphics, x, y, layout);
         drawEntityElements(graphics, x, y, layout);
+        drawMotionToggle(graphics, mouseX, mouseY);
     }
 
     @Override
@@ -385,6 +442,16 @@ public class MultiblockScreen extends AbstractContainerScreen<MultiblockMenu> {
 
     @Override
     protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        if (this.motionButtonAt(mouseX, mouseY)) {
+            boolean enabled = this.menu.blockEntity().motionsEnabled();
+            List<Component> lines = new ArrayList<>();
+            lines.add(Component.translatable(enabled
+                    ? "gui.infinity_nexus_multiblock.motion.on"
+                    : "gui.infinity_nexus_multiblock.motion.off"));
+            lines.add(Component.translatable("gui.infinity_nexus_multiblock.motion.toggle"));
+            graphics.setTooltipForNextFrame(this.font, lines, Optional.empty(), ItemStack.EMPTY, mouseX, mouseY);
+            return;
+        }
         MultiblockSlot pinSlot = this.pinSlotAt(mouseX, mouseY);
         if (pinSlot != null) {
             SlotLock lock = this.menu.slotLock(pinSlot.getSlotIndex());

@@ -577,7 +577,7 @@
     });
 
     faces.sort(function (left, right) {
-      return right.depth - left.depth;
+      return left.depth - right.depth;
     });
 
     context.lineJoin = "round";

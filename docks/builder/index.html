@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Builder visual de multiblocos data-driven do Infinity Nexus Multiblock, schema_version 2.">
   <title>Infinity Nexus · Multiblock Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="wiki-theme.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="app-backdrop" aria-hidden="true"></div>
@@ -33,6 +38,10 @@
     </div>
 
     <div class="header-actions">
+      <button type="button" class="btn btn-ghost theme-toggle" data-theme-toggle>
+        <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span class="theme-toggle-label">Claro</span>
+      </button>
       <a class="btn btn-ghost" href="../wiki/index.html" title="Wiki do desenvolvedor">Wiki</a>
       <a class="btn btn-ghost" href="../wiki/addons.html" title="Guia para criar addons de recursos">Addon</a>
       <button type="button" class="btn btn-ghost" id="loadExampleBtn">Carregar exemplo</button>
@@ -485,6 +494,8 @@
 
         <div class="callout callout-info motion-help-callout">
           <strong>Como funciona:</strong> em <code>recipe</code>, as motions rodam durante uma receita válida; em <code>storage</code>, ficam sempre ativas enquanto o multibloco está montado. <code>fill_speed</code> acelera a animação conforme o inventário/tanques enchem (até 2x). A âncora nunca se move; cada key pertence a no máximo uma motion; sem pivot explícito o centro da caixa da parte é usado. As unidades são ticks (20 por segundo), offset em blocos e rotação em graus.
+          <br><br>
+          <strong>Desligar no jogo:</strong> quando a definição tem <code>motions</code>, a GUI do controller mostra um botão <code>M</code> fora do painel. Ele liga/desliga as animações daquele multibloco para todos (verde = ligado, vermelho = desligado), devolve as partes ao desligar e é salvo no controller; o JSON não muda. Use isso para manter as motions na definição e parar de animar em PCs mais fracos.
         </div>
         </div>
       </section>
@@ -936,7 +947,7 @@
         </div>
 
         <div class="callout callout-info">
-          A lista vem de <code>data/minecraft_sounds.json</code>, gerada a partir do <code>sounds.json</code> do Minecraft 26.1.2 (1902 eventos).
+          A lista vem de <code>data/minecraft_sounds.json</code>, gerada a partir do <code>sounds.json</code> do Minecraft (1902 eventos).
           Você pode importar um <code>.ogg</code> local para preencher o ID e ouvir no navegador; o arquivo não é exportado nem persistido (reimporte após recarregar).
           Para usar no jogo, adicione o <code>.ogg</code> em <code>assets/&lt;namespace&gt;/sounds/&lt;path&gt;.ogg</code> e a entrada em
           <code>assets/&lt;namespace&gt;/sounds.json</code>. Sons só são reproduzidos em máquinas <code>type=recipe</code>.

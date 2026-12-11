@@ -57,6 +57,7 @@ public class MultiblockMotionEntity extends Entity {
     private boolean returning;
     private int damageCooldown;
     private double animationTicks;
+    private boolean clientAnimationInit;
 
     public MultiblockMotionEntity(EntityType<? extends MultiblockMotionEntity> type, Level level) {
         super(type, level);
@@ -86,6 +87,7 @@ public class MultiblockMotionEntity extends Entity {
         this.entityData.set(ANIMATION_TICKS, 0.0F);
         this.entityData.set(ANIMATION_SPEED, 1.0F);
         this.animationTicks = 0.0D;
+        this.clientAnimationInit = false;
         this.originMin = originMin.immutable();
         this.controllerPos = controllerPos.immutable();
         this.definitionId = definitionId;
@@ -106,6 +108,19 @@ public class MultiblockMotionEntity extends Entity {
 
     public long elapsedTicks() {
         return (long) Math.floor(this.entityData.get(ANIMATION_TICKS));
+    }
+
+    /**
+     * Ticks de animacao continuos usados no render. No cliente o valor e'
+     * acumulado localmente e extrapolado pelo {@code partialTick}, evitando o
+     * giro em passos de 10 Hz causado pelo sync a cada 2 ticks.
+     */
+    public double renderTicks(float partialTick) {
+        double ticks = this.animationTicks;
+        if (this.level() != null && this.level().isClientSide()) {
+            ticks += (double) partialTick * this.animationSpeed();
+        }
+        return ticks;
     }
 
     public float animationSpeed() {
@@ -135,6 +150,14 @@ public class MultiblockMotionEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (this.level().isClientSide()) {
+            if (!this.clientAnimationInit) {
+                this.animationTicks = this.entityData.get(ANIMATION_TICKS);
+                this.clientAnimationInit = true;
+            }
+            this.animationTicks += this.animationSpeed();
+            return;
+        }
         if (!(this.level() instanceof ServerLevel serverLevel) || this.returning) {
             return;
         }
@@ -298,6 +321,16 @@ public class MultiblockMotionEntity extends Entity {
         super.onSyncedDataUpdated(accessor);
         if (STRUCTURE.equals(accessor)) {
             this.refreshDimensions();
+        } else if (ANIMATION_TICKS.equals(accessor)
+                && this.level() != null
+                && this.level().isClientSide()) {
+            float synced = this.entityData.get(ANIMATION_TICKS);
+            if (!this.clientAnimationInit) {
+                this.animationTicks = synced;
+                this.clientAnimationInit = true;
+            } else if (Math.abs(synced - this.animationTicks) > 4.0D) {
+                this.animationTicks = synced;
+            }
         }
     }
 

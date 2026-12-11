@@ -2,9 +2,6 @@
 
 Guia prático para criar máquinas multibloco com o **Infinity Nexus Multiblock**.
 
-- Minecraft: `26.1.2`
-- NeoForge: `26.1.2.124`
-- Java: `25`
 - Idioma dos exemplos: Português
 - Schema atual: `schema_version: 2`
 
@@ -114,7 +111,7 @@ meu_datapack/
         ferro.json
 ```
 
-Exemplo de `pack.mcmeta` para 26.1.2:
+Exemplo de `pack.mcmeta` (ajuste os formatos para a versão do seu Minecraft):
 
 ```json
 {
@@ -1333,7 +1330,7 @@ O objeto `sounds` e opcional e so tem efeito em maquinas `type=recipe`. Cada val
 
 O som e tocado no bloco do controller, no canal `blocks`, com volume e pitch `1.0`. Nao e preciso registrar o `SoundEvent` em Java: basta declarar o evento no `sounds.json` do resource pack do seu mod. Se apenas um dos campos for declarado, o outro tipo simplesmente nao toca.
 
-No builder, a etapa 10 oferece um seletor com os 1902 sound events vanilla do Minecraft 26.1.2, gerados em `docks/builder/data/minecraft_sounds.json`, e tambem aceita qualquer identifier custom digitado manualmente. O botao **importar .ogg** preenche o identifier a partir do nome do arquivo (namespace atual + path sanitizado), permite ouvir o audio no navegador e copiar a entrada de `sounds.json`; o arquivo nao entra no JSON exportado nem e persistido, apenas o identifier (reimporte apos recarregar).
+No builder, a etapa 10 oferece um seletor com os 1902 sound events vanilla, gerados em `docks/builder/data/minecraft_sounds.json`, e tambem aceita qualquer identifier custom digitado manualmente. O botao **importar .ogg** preenche o identifier a partir do nome do arquivo (namespace atual + path sanitizado), permite ouvir o audio no navegador e copiar a entrada de `sounds.json`; o arquivo nao entra no JSON exportado nem e persistido, apenas o identifier (reimporte apos recarregar).
 
 ## 11. Herança e templates
 
@@ -1748,7 +1745,20 @@ A rotação é aplicada na ordem **Z, depois Y, depois X** ao redor do `pivot`. 
 - Em `recipe`, a receita manda no ciclo; em `storage`, o preenchimento dos storages define apenas a velocidade quando `fill_speed` está ativo.
 - O dano usa o `damage_source` da motion; se o ID não existir no registro, usa `player_attack` do jogador mais próximo (16 blocos) ou `generic` sem jogador por perto. Selecionar `minecraft:player_attack` também atribui ao jogador mais próximo quando houver.
 
-### 14.6 Builder
+### 14.6 Botão de animação
+
+Quando a definição tem `motions`, a GUI do controller mostra um botão `M` **fora do
+painel**, no canto superior direito (ou esquerdo, se não houver espaço). Ele liga e
+desliga as partes móveis daquele multibloco para todos os jogadores:
+
+- verde (`M`) = animações ligadas; vermelho = desligadas;
+- ao desligar, as entidades `multiblock_motion` devolvem os blocos e deixam de ser
+  criadas, reduzindo a carga de servidor e cliente (útil em PCs mais fracos);
+- a escolha é persistida no controller e sincronizada para quem abrir a GUI;
+- ao ligar de novo, as motions voltam no próximo tick (receita válida ou storage
+  formado).
+
+### 14.7 Builder
 
 A etapa **Animações** edita as motions por keys do pattern:
 
@@ -1764,7 +1774,7 @@ A etapa **Animações** edita as motions por keys do pattern:
 
 O preview animado também substitui a antiga prévia estática da coluna lateral nas demais etapas; o renderer estático foi removido. O preview é uma aproximação do renderer Java: usa a mesma interpolação e a mesma ordem de rotação (Z, depois Y, depois X), mas não simula luz, sombras, blockstates especiais ou entidades.
 
-### 14.7 Limitações
+### 14.8 Limitações
 
 - Cada símbolo do pattern pertence a no máximo uma motion.
 - `fill_speed` só tem efeito em `type=storage`.

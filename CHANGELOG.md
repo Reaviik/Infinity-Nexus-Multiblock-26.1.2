@@ -1,8 +1,27 @@
-## <span style="color:#2DC26B;">` V: 1.1.`</span>
+## <span style="color:#2DC26B;">` V: 1.2.`</span>
 ### <span style="color:#3598DB;"> **Add**:</span>
 ### <span style="color:#F1C40F;"> **Fix**:</span>
 ### <span style="color:#E67E23;"> **Change**:</span>
 ### <span style="color:#BA372A;"> **Removed**:</span>
+
+## <span style="color:#2DC26B;">` V: 1.2.2`</span>
+### <span style="color:#F1C40F;"> **Fix**:</span>
+- Addon multiblocks error when `enable_exemples` is disabledload 
+
+---
+
+## <span style="color:#2DC26B;">` V: 1.2.1`</span>
+### <span style="color:#F1C40F;"> **Fix**:</span>
+- FPS reduced on animation created from multiblocks
+- Example multiblocks and their recipes (including addon-provided ones) no longer load when `enable_exemples` is disabled
+
+---
+
+## <span style="color:#2DC26B;">` V: 1.2.0`</span>
+### <span style="color:#3598DB;"> **Add**:</span>
+- Animation toggle button in controller gui to disable multiblock animation by client
+
+---
 
 ## <span style="color:#2DC26B;">` V: 1.1.9`</span>
 ### <span style="color:#3598DB;"> **Add**:</span>

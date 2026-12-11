@@ -135,10 +135,7 @@
             "easing": "linear"
           }
         ]
-      },
-      "preserveNbt": false,
-      "damageEntities": false,
-      "damageInterval": 10
+      }
     }
   ],
   "pattern": {

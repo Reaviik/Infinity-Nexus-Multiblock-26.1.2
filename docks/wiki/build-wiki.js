@@ -339,23 +339,18 @@ function renderMarkdown(source) {
 function renderToc(headings) {
   return headings
     .filter((heading) => heading.level === 2 || heading.level === 3)
-    .map((heading) =>
-      '          <li class="toc-item toc-level-' + heading.level + '"><a href="#' + escapeAttr(heading.id) + '">' +
-      escapeHtml(heading.label) + '</a></li>'
-    )
+    .map((heading) => {
+      if (heading.level === 2) {
+        return '        <li class="category-item toc-item toc-level-2"><a href="#' + escapeAttr(heading.id) + '">' +
+          '<i class="fas fa-scroll"></i><span>' + escapeHtml(heading.label) + '</span></a></li>';
+      }
+      return '        <li class="toc-item toc-level-3"><a href="#' + escapeAttr(heading.id) + '">' +
+        '<i class="fas fa-angle-right"></i><span>' + escapeHtml(heading.label) + '</span></a></li>';
+    })
     .join('\n');
 }
 
-function formatDate(date) {
-  try {
-    return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
-  } catch (error) {
-    return date.toISOString().slice(0, 10);
-  }
-}
-
 function renderPage(contentHtml, tocHtml) {
-  const updated = formatDate(new Date());
   return [
     '<!DOCTYPE html>',
     '<html lang="pt-BR">',
@@ -364,70 +359,81 @@ function renderPage(contentHtml, tocHtml) {
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
     '  <meta name="description" content="Wiki do desenvolvedor do Infinity Nexus Multiblock: definicoes, patterns, slots, capabilities, GUI, controllers, receitas, boosters, motions e limitacoes.">',
     '  <title>Wiki do Desenvolvedor | Infinity Nexus Multiblock</title>',
+    '  <link rel="icon" type="image/png" href="assets/icon.png">',
+    '  <link rel="apple-touch-icon" href="assets/icon.png">',
+    '  <link rel="preconnect" href="https://fonts.googleapis.com">',
+    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    '  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">',
+    '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">',
+    '  <script src="theme.js"></script>',
     '  <link rel="stylesheet" href="wiki.css">',
     '</head>',
     '<body>',
-    '  <a class="skip-link" href="#conteudo">Pular para o conteudo</a>',
+    '  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>',
     '',
-    '  <header class="topbar">',
-    '    <a class="brand" href="../builder/index.html" aria-label="Voltar ao Infinity Nexus Multiblock Builder">',
-    '      <span class="brand-mark" aria-hidden="true">',
-    '        <svg viewBox="0 0 48 48" role="img">',
-    '          <path d="M24 3 44 14v20L24 45 4 34V14Z" fill="#0d1a12" stroke="#6bd64a" stroke-width="2"></path>',
-    '          <path d="M24 3 44 14 24 25 4 14Z" fill="#6bd64a" opacity="0.92"></path>',
-    '          <path d="M4 14 24 25v20L4 34Z" fill="#2d7a24"></path>',
-    '          <path d="M44 14 24 25v20l20-11Z" fill="#4aa937"></path>',
-    '          <path d="M16 20 24 24l8-4" fill="none" stroke="#0d1a12" stroke-width="2" stroke-linecap="round"></path>',
-    '        </svg>',
-    '      </span>',
-    '      <span class="brand-copy">',
-    '        <strong>Infinity Nexus</strong>',
-    '        <small>Multiblock Wiki</small>',
-    '      </span>',
-    '    </a>',
+    '  <header class="site-header">',
+    '    <div class="logo-area">',
+    '      <img class="logo-icon" src="assets/icon.png" alt="Infinity Nexus Mods">',
+    '      <div>',
+    '        <div class="site-title">INFINITY NEXUS MODS</div>',
+    '        <div class="site-subtitle">WIKI DO DESENVOLVEDOR</div>',
+    '      </div>',
+    '    </div>',
     '',
-    '    <nav class="topbar-actions" aria-label="Links da wiki">',
-    '      <a class="source-link" href="addons.html">Guia de addons</a>',
-    '      <a class="source-link" href="README.md">README.md</a>',
-    '      <a class="btn" href="../builder/index.html">Voltar ao builder</a>',
-    '    </nav>',
+    '    <button class="theme-toggle" type="button" data-theme-toggle>',
+    '      <i class="fas fa-moon"></i>',
+    '      <span>Escuro</span>',
+    '    </button>',
     '  </header>',
     '',
-    '  <div class="wiki-shell">',
-    '    <aside class="wiki-sidebar" aria-label="Indice da wiki">',
-    '      <div class="sidebar-head">',
-    '        <span class="eyebrow">Documentacao</span>',
-    '        <strong>Guia completo</strong>',
-    '        <small>Atualizado em ' + escapeHtml(updated) + '</small>',
+    '  <div class="wiki-container">',
+    '    <aside class="sidebar" aria-label="Índice da wiki">',
+    '      <h2><i class="fas fa-book-open"></i> DOCUMENTAÇÃO</h2>',
+    '      <ul class="category-list">',
+    '        <li class="category-item"><a href="https://infinitywiki.netlify.app/src/multiblock/multiblock"><i class="fas fa-arrow-left"></i><span>Voltar à Wiki</span></a></li>',
+    '        <li class="category-item"><a href="../builder/index.html"><i class="fas fa-hammer"></i><span>Voltar ao Builder</span></a></li>',
+    '        <li class="category-item"><a href="addons.html"><i class="fas fa-puzzle-piece"></i><span>Guia de Addons</span></a></li>',
+    '        <li class="category-item"><a href="README.md"><i class="fas fa-file-lines"></i><span>README.md</span></a></li>',
+    '      </ul>',
+    '',
+    '      <h2 class="sidebar-subtitle">CONTEÚDO</h2>',
+    '      <div class="sidebar-search">',
+    '        <i class="fas fa-search"></i>',
+    '        <input id="tocFilter" type="search" placeholder="Filtrar seções..." autocomplete="off" aria-label="Filtrar seções">',
     '      </div>',
-    '      <label class="toc-filter">',
-    '        <span class="sr-only">Filtrar secoes</span>',
-    '        <input id="tocFilter" type="search" placeholder="Filtrar secoes..." autocomplete="off">',
-    '      </label>',
-    '      <nav class="toc" aria-label="Secoes da wiki">',
-    '        <ul class="toc-list">',
+    '      <nav class="toc" aria-label="Seções da wiki">',
+    '        <ul class="category-list toc-list">',
     tocHtml,
     '        </ul>',
     '      </nav>',
     '    </aside>',
     '',
-    '    <main id="conteudo" class="wiki-content">',
-    '      <div class="doc-meta">',
-    '        <span class="doc-tag">Guia do desenvolvedor</span>',
-    '        <span>Minecraft 26.1.2</span>',
-    '        <span>NeoForge 26.1.2.121</span>',
-    '        <span>schema_version 2</span>',
+    '    <main id="conteudo" class="content-area">',
+    '      <div class="welcome-banner">',
+    '        <div class="welcome-text">',
+    '          <span class="mod-tag">Desenvolvedor</span>',
+    '          <h2 class="mod-title">INFINITY NEXUS MULTIBLOCK</h2>',
+    '          <p>Guia completo do framework data-driven de máquinas multibloco: JSON, patterns, slots, capabilities, GUI, controllers, receitas, boosters e motions.</p>',
+    '        </div>',
+    '        <img class="welcome-icon" src="assets/multiblock-logo.png" alt="Infinity Nexus Multiblock">',
     '      </div>',
-    '      <article class="markdown">',
+    '',
+    '      <div class="section-title"><i class="fas fa-book"></i> GUIA DO DESENVOLVEDOR</div>',
+    '      <div class="wiki-card doc-card">',
+    '        <div class="doc-meta">',
+    '          <span class="doc-tag">schema_version 2</span>',
+    '          <span>Exemplos em Português</span>',
+    '        </div>',
+    '        <article class="markdown">',
     contentHtml,
     '',
-    '      </article>',
+    '        </article>',
+    '      </div>',
     '    </main>',
     '  </div>',
     '',
-    '  <footer class="page-footer">',
-    '    <span>Infinity Nexus Multiblock</span>',
-    '    <a href="../builder/index.html">Voltar ao builder</a>',
+    '  <footer class="site-footer">',
+    '    <p><span>Infinity Nexus Multiblock</span> - Wiki do desenvolvedor</p>',
     '  </footer>',
     '',
     '  <script>',

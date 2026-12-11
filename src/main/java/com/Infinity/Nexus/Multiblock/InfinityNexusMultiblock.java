@@ -37,6 +37,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -75,6 +76,8 @@ public class InfinityNexusMultiblock {
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(MultiblockReloadListeners::onAddServerReloadListeners);
         NeoForge.EVENT_BUS.addListener(MultiblockCommands::register);
+
+        modEventBus.addListener(this::setup);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
@@ -179,6 +182,10 @@ public class InfinityNexusMultiblock {
                 SetSlotLockPayload.TYPE,
                 SetSlotLockPayload.CODEC,
                 SetSlotLockPayload::handle);
+        event.registrar("1").playToServer(
+                SetMotionsEnabledPayload.TYPE,
+                SetMotionsEnabledPayload.CODEC,
+                SetMotionsEnabledPayload::handle);
         event.registrar("1").playToServer(
                 SetFluidSlotTankPayload.TYPE,
                 SetFluidSlotTankPayload.CODEC,
@@ -313,5 +320,14 @@ public class InfinityNexusMultiblock {
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
+    }
+    private void setup(final FMLCommonSetupEvent event)
+    {
+        LOGGER.info("   §4_____§5_   __§9__________§3_   ______§b_______  __");
+        LOGGER.info("  §4/_  _§5/ | / §9/ ____/  _§3/ | / /  _§b/_  __| \\/ /");
+        LOGGER.info("   §4/ /§5/  |/ §9/ /_   / /§3/  |/ // /  §b/ /   \\  / ");
+        LOGGER.info(" §4_/ /§5/ /|  §9/ __/ _/ /§3/ /|  // /  §b/ /    / /  ");
+        LOGGER.info("§4/___§5/_/ |_§9/_/   /___§3/_/ |_/___/ §b/_/    /_/   ");
+        LOGGER.info("§b     Infinity Nexus Multiblock");
     }
 }

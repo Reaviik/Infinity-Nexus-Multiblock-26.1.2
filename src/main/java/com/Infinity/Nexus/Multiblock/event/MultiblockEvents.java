@@ -4,6 +4,7 @@ import com.Infinity.Nexus.Multiblock.InfinityNexusMultiblock;
 import com.Infinity.Nexus.Multiblock.block.MultiblockControllerBlock;
 import com.Infinity.Nexus.Multiblock.block.MultiblockControllerBlockEntity;
 import com.Infinity.Nexus.Multiblock.client.MultiblockClientCache;
+import com.Infinity.Nexus.Multiblock.data.MultiblockDataReloader;
 import com.Infinity.Nexus.Multiblock.data.MultiblockSavedData;
 import com.Infinity.Nexus.Multiblock.network.MultiblockDefinitionSyncPayload;
 import com.Infinity.Nexus.Multiblock.registry.ModRecipes;
@@ -20,6 +21,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = InfinityNexusMultiblock.MOD_ID)
@@ -27,7 +29,13 @@ public final class MultiblockEvents {
     private MultiblockEvents() {}
 
     @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        MultiblockDataReloader.pruneUnresolvedRecipes(event.getServer());
+    }
+
+    @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
+        MultiblockDataReloader.pruneUnresolvedRecipes(event.getPlayerList().getServer());
         event.sendRecipes(ModRecipes.types().toArray(RecipeType<?>[]::new));
         MultiblockDefinitionSyncPayload payload = MultiblockDefinitionSyncPayload.create();
         event.getRelevantPlayers().forEach(player -> PacketDistributor.sendToPlayer(player, payload));

@@ -33,10 +33,32 @@ final class MultiblockMotionController {
     private final MultiblockControllerBlockEntity owner;
     private final Map<String, UUID> motionEntities = new LinkedHashMap<>();
     private boolean active;
+    private boolean enabled = true;
     private Set<Character> activeKeys = Set.of();
 
     MultiblockMotionController(MultiblockControllerBlockEntity owner) {
         this.owner = owner;
+    }
+
+    boolean isEnabled() {
+        return this.enabled;
+    }
+
+    /**
+     * Liga/desliga as motions deste controller. Ao desligar, as partes moveis
+     * voltam para a posicao original e deixam de ser spawnadas, reduzindo a
+     * carga de servidor e cliente. A escolha e' persistida e sincronizada.
+     */
+    boolean setEnabled(boolean enabled) {
+        if (this.enabled == enabled) {
+            return this.enabled;
+        }
+        this.enabled = enabled;
+        if (!enabled) {
+            this.stop();
+        }
+        this.owner.setChanged();
+        return this.enabled;
     }
 
     Set<Character> keysFor(MultiblockDefinition definition) {
@@ -55,7 +77,7 @@ final class MultiblockMotionController {
     }
 
     void ensureStarted(ServerLevel serverLevel, MultiblockDefinition definition) {
-        if (definition.motions().isEmpty()) {
+        if (!this.enabled || definition.motions().isEmpty()) {
             this.stop();
             return;
         }
@@ -204,6 +226,7 @@ final class MultiblockMotionController {
     }
 
     void save(ValueOutput output) {
+        output.putBoolean("MotionsEnabled", this.enabled);
         output.putBoolean("MotionsActive", this.active);
         if (!this.motionEntities.isEmpty()) {
             Map<String, String> map = new LinkedHashMap<>();
@@ -218,6 +241,7 @@ final class MultiblockMotionController {
     }
 
     void load(ValueInput input, @Nullable MultiblockDefinition definition) {
+        this.enabled = input.getBooleanOr("MotionsEnabled", true);
         this.motionEntities.clear();
         input.read("MotionEntities", Codec.unboundedMap(Codec.STRING, Codec.STRING))
                 .orElse(Map.of())
@@ -232,6 +256,9 @@ final class MultiblockMotionController {
     }
 
     boolean accepts(MultiblockMotionEntity entity) {
+        if (!this.enabled) {
+            return false;
+        }
         MultiblockDefinition definition = this.owner.definition();
         if (definition == null || this.owner.definitionId == null || entity.definitionId() == null) {
             return false;

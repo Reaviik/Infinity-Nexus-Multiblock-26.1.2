@@ -25,6 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -315,6 +316,23 @@ public class MultiblockControllerBlockEntity extends MultiblockControllerBase im
 
     void stopMotions() {
         this.motions.stop();
+    }
+
+    public boolean motionsEnabled() {
+        return this.motions.isEnabled();
+    }
+
+    /**
+     * Liga/desliga as animacoes de partes moveis deste multibloco. A mudanca
+     * vale para todos os jogadores e e' persistida com o controller.
+     */
+    public boolean setMotionsEnabled(boolean enabled) {
+        boolean updated = this.motions.setEnabled(enabled);
+        if (this.level != null && !this.level.isClientSide()) {
+            BlockState state = this.getBlockState();
+            this.level.sendBlockUpdated(this.getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+        }
+        return updated;
     }
 
     public boolean acceptsMotion(MultiblockMotionEntity entity) {

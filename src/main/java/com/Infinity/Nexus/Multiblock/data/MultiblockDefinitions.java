@@ -7,7 +7,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import com.Infinity.Nexus.Multiblock.InfinityNexusMultiblock;
 import com.Infinity.Nexus.Multiblock.api.MultiblockDefinition;
+import com.Infinity.Nexus.Multiblock.config.Config;
 import net.minecraft.resources.Identifier;
 
 public final class MultiblockDefinitions {
@@ -17,6 +19,9 @@ public final class MultiblockDefinitions {
     private MultiblockDefinitions() {}
 
     public static void register(MultiblockDefinition definition) {
+        if (isDisabledExample(definition)) {
+            return;
+        }
         Map<Identifier, MultiblockDefinition> updated = new LinkedHashMap<>(definitions);
         if (updated.putIfAbsent(definition.id(), definition) != null) {
             throw new IllegalStateException("Duplicate multiblock definition: " + definition.id());
@@ -26,8 +31,23 @@ public final class MultiblockDefinitions {
     }
 
     public static void replaceAll(Map<Identifier, MultiblockDefinition> loadedDefinitions) {
-        definitions = Collections.unmodifiableMap(new LinkedHashMap<>(loadedDefinitions));
+        Map<Identifier, MultiblockDefinition> filtered = new LinkedHashMap<>();
+        loadedDefinitions.forEach((id, definition) -> {
+            if (!isDisabledExample(definition)) {
+                filtered.put(id, definition);
+            }
+        });
+        definitions = Collections.unmodifiableMap(filtered);
         notifyListeners();
+    }
+
+    private static boolean isDisabledExample(MultiblockDefinition definition) {
+        if (definition.type().isExample() && !Config.examplesEnabled()) {
+            InfinityNexusMultiblock.LOGGER.debug(
+                    "Skipped example multiblock definition {}", definition.id());
+            return true;
+        }
+        return false;
     }
 
     public static void addListener(Runnable listener) {
